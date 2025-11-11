@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Database</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #E8E4F4, #CBB7F0);
+      color: #2F2F4F;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .custom-container {
+      background: #F9F7FC;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0px 10px 30px rgba(90, 70, 150, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .custom-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 12px 35px rgba(90, 70, 150, 0.3);
+    }
+
+    .form-title {
+      color: #7B61FF;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.7rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #4B3F72;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid #b8a6e4;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #A084DC;
+      box-shadow: 0 0 0 0.2rem rgba(160, 132, 220, 0.25);
+    }
+
+    .btn-custom {
+      background: linear-gradient(135deg, #C1A1FF, #9F86FF);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(135deg, #9F86FF, #C1A1FF);
+      transform: scale(1.05);
+    }
+
+    .table-container {
+      background-color: #F9F7FC;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0px 8px 20px rgba(90, 70, 150, 0.15);
+      overflow-x: auto;
+    }
+
+    .table {
+      border-collapse: collapse;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .table th {
+      background-color: #CBB7F0;
+      color: #2F2F4F;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .table td {
+      background-color: #F3EDFC;
+      vertical-align: middle;
+    }
+
+    .btn-danger {
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .update-section {
+      background: linear-gradient(135deg, #CBB7F0, #B69CFF);
+      border-radius: 20px;
+      padding: 30px;
+      color: #2F2F4F;
+      box-shadow: 0px 10px 25px rgba(90, 70, 150, 0.2);
+      margin-top: 40px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .update-section:hover {
+      transform: translateY(-5px);
+    }
+
+    .update-section h4 {
+      font-weight: 700;
+      color: #3B2E68;
+      margin-bottom: 25px;
+    }
+
+    .update-section input {
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #b8a6e4;
+      width: 100%;
+      max-width: 400px;
+      transition: all 0.3s ease;
+    }
+
+    .update-section input:focus {
+      border-color: #9F86FF;
+      box-shadow: 0 0 0 0.2rem rgba(159, 134, 255, 0.25);
+    }
+
+    .update-section button {
+      background: #4B3F72;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 25px;
+      font-weight: 600;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .update-section button:hover {
+      background: #3B2E68;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      color: #4B3F72;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6 mx-auto">
+        <div class="custom-container">
+          <h4 class="form-title">Add Certificate</h4>
+          <form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input id="name" required #studentName="ngModel" ngModel name="name" type="text" class="form-control" placeholder="Enter student name">
+            </div>
+
+            <div class="mb-3">
+              <label for="issuer" class="form-label">Issuer</label>
+              <input id="issuer" required #courseName="ngModel" ngModel name="issuer" type="text" class="form-control" placeholder="Enter course name">
+            </div>
+
+            <div class="mb-3">
+              <label for="issueDate" class="form-label">Issue Date</label>
+              <input id="issueDate" required #issueDate="ngModel" ngModel name="issueDate" type="date" class="form-control">
+            </div>
+
+            <div class="mb-3">
+              <label for="expiryDate" class="form-label">Expiry Date</label>
+              <input id="expiryDate" required #expiryDate="ngModel" ngModel name="expiryDate" type="date" class="form-control">
+            </div>
+
+            <div class="text-center">
+              <button class="btn btn-custom px-4">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificate Table -->
+    <div class="row mt-5">
+      <div class="col">
+        <div class="table-container">
+          <table class="table table-bordered text-center">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Issuer</th>
+                <th>Issue Date</th>
+                <th>Expiry Date</th>
+                <th>Edit</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let Certificate of CertificateDetails">
+                <td>{{Certificate.id}}</td>
+                <td>{{Certificate.name}}</td>
+                <td>{{Certificate.issuer}}</td>
+                <td>{{Certificate.issueDate}}</td>
+                <td>{{Certificate.expiryDate}}</td>
+                <td>
+                  <button type="button" class="btn btn-custom btn-sm" (click)="edit(Certificate)">Edit</button>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-danger btn-sm" (click)="deleteCertificate(Certificate)">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Update Section -->
+    <div class="row mt-5">
+      <div class="col-md-6 mx-auto">
+        <div class="update-section">
+          <h4>Update Certificate</h4>
+          <form #registerForm="ngForm" (ngSubmit)="updateCertificate()" *ngIf="CertificateToUpdate.id">
+            <input type="text" name="name" [(ngModel)]="CertificateToUpdate.name" placeholder="Enter Name" required>
+            <input type="text" name="issuer" [(ngModel)]="CertificateToUpdate.issuer" placeholder="Enter Issuer" required>
+            <input type="date" name="issueDate" [(ngModel)]="CertificateToUpdate.issueDate" required>
+            <input type="date" name="expiryDate" [(ngModel)]="CertificateToUpdate.expiryDate" required>
+            <button type="submit">Update Certificate</button>
+          </form>
+          <div *ngIf="isLoading" class="text-center mt-3">
+            <p>Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-5">
+      <p>© 2025 Certificate Database | Designed by Priyadharshni G 💜</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
